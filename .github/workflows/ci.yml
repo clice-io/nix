@@ -34,6 +34,9 @@ jobs:
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ github.token }}
+          # Nix 2.36+ dropped x86_64-darwin binary installers; pin 2.35.4 on Intel macOS.
+          install_url: ${{ matrix.system == 'x86_64-darwin' && 'https://releases.nixos.org/nix/nix-2.35.4/install' || '' }}
+          install_sha256: ${{ matrix.system == 'x86_64-darwin' && '118c3dfa04bdc946b3f577365b9a295607142c9b920e2c07b184e266d62b1ee1' || '' }}
           extra_nix_config: |
             experimental-features = nix-command flakes
       - name: Check flake outputs
