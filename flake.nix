@@ -1,7 +1,8 @@
 {
   description = "Prebuilt Nix packages for the clice-io ecosystem (clice, xclang)";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+  # nixpkgs 26.11+ dropped x86_64-darwin; pin 26.05 so all four platforms stay evaluable.
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
 
   outputs =
     { self, nixpkgs }:
