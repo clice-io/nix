@@ -1,0 +1,115 @@
+name: update
+
+on:
+  schedule:
+    # Run daily after clice nightly (02:17 UTC) finishes publishing.
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.update.outputs.changed }}
+      summary: ${{ steps.update.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Query latest releases
+        id: update
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/update.py --summary-file /tmp/update-summary.txt
+          if [ -z "$(git status --porcelain sources/)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "summary<<EOF"
+              cat /tmp/update-summary.txt
+              echo ""
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+          fi
+      - name: Upload updated sources
+        if: steps.update.outputs.changed == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: updated-sources
+          path: sources/
+          retention-days: 1
+
+  verify:
+    name: verify (${{ matrix.system }})
+    needs: prepare
+    if: needs.prepare.outputs.changed == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            system: x86_64-linux
+          - os: ubuntu-24.04-arm
+            system: aarch64-linux
+          - os: macos-15
+            system: aarch64-darwin
+          - os: macos-15-intel
+            system: x86_64-darwin
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Apply updated sources
+        uses: actions/download-artifact@v8
+        with:
+          name: updated-sources
+          path: sources
+      - name: Stage updated sources for flake evaluation
+        run: git add sources/
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ github.token }}
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+      - name: Run checks
+        run: nix flake check --print-build-logs
+
+  commit:
+    needs: [prepare, verify]
+    if: needs.prepare.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Apply updated sources
+        uses: actions/download-artifact@v8
+        with:
+          name: updated-sources
+          path: sources
+      - name: Stage updated sources for flake evaluation
+        run: git add sources/
+      - name: Commit and push
+        env:
+          COMMIT_MSG: ${{ needs.prepare.outputs.summary }}
+        run: |
+          if [ -z "$(git status --porcelain sources/)" ]; then
+            echo "Sources already up to date on main."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sources/
+          git commit -m "$COMMIT_MSG"
+          git push origin HEAD:main

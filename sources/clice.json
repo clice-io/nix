@@ -1,0 +1,22 @@
+{
+  "version": "1.2.0",
+  "tag": "v1.2.0",
+  "platforms": {
+    "x86_64-linux": {
+      "url": "https://github.com/clice-io/clice/releases/download/v1.2.0/clice-1.2.0.x86_64-unknown-linux-musl.tar.gz",
+      "hash": "sha256-Sxljq07Rz5dhQtJxoD1WaAXMrjyXtqUrx27qjR+EcI0="
+    },
+    "aarch64-linux": {
+      "url": "https://github.com/clice-io/clice/releases/download/v1.2.0/clice-1.2.0.aarch64-unknown-linux-musl.tar.gz",
+      "hash": "sha256-mW0R85MjZ+4t/iR5cXDimLrZ0iDUs5lY0rGLlksWNO0="
+    },
+    "aarch64-darwin": {
+      "url": "https://github.com/clice-io/clice/releases/download/v1.2.0/clice-1.2.0.aarch64-apple-darwin.tar.gz",
+      "hash": "sha256-Ej/MPDN1ykyGlPuAFN1cu9sLVFEqnLkS4wgP0uPZ2Es="
+    },
+    "x86_64-darwin": {
+      "url": "https://github.com/clice-io/clice/releases/download/v1.2.0/clice-1.2.0.x86_64-apple-darwin.tar.gz",
+      "hash": "sha256-4WrlqLXBvMZyajxfHobMW/3Qn2P1TFnl+coHS90zN1A="
+    }
+  }
+}
