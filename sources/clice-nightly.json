@@ -1,22 +1,22 @@
 {
-  "version": "1.3.2026121521",
-  "tag": "v1.3.2026121521",
+  "version": "1.3.2026122108",
+  "tag": "v1.3.2026122108",
   "platforms": {
     "x86_64-linux": {
-      "url": "https://github.com/clice-io/clice/releases/download/v1.3.2026121521/clice-1.3.2026121521.x86_64-unknown-linux-musl.tar.gz",
-      "hash": "sha256-lDcTgcmUECa/VA6zBn/yIS0Ps+bbHvEOieaF1tACfwk="
+      "url": "https://github.com/clice-io/clice/releases/download/v1.3.2026122108/clice-1.3.2026122108.x86_64-unknown-linux-musl.tar.gz",
+      "hash": "sha256-4z8lURrGeDfB6SyoS6zHNpaVwV4OybRNbmRhdRU3UAA="
     },
     "aarch64-linux": {
-      "url": "https://github.com/clice-io/clice/releases/download/v1.3.2026121521/clice-1.3.2026121521.aarch64-unknown-linux-musl.tar.gz",
-      "hash": "sha256-lunHf08zsf0PKirvbJIy8ZsLiaMJK7EX0WBmVjZqAQQ="
+      "url": "https://github.com/clice-io/clice/releases/download/v1.3.2026122108/clice-1.3.2026122108.aarch64-unknown-linux-musl.tar.gz",
+      "hash": "sha256-Rs18vAsAnPYgfqttP0EnKGbQwpwdTRt4NZgyEk7Jv3U="
     },
     "aarch64-darwin": {
-      "url": "https://github.com/clice-io/clice/releases/download/v1.3.2026121521/clice-1.3.2026121521.aarch64-apple-darwin.tar.gz",
-      "hash": "sha256-yJA+xZDh7Oyhl/zehPjNM6GeyHMfU4WNei6tNRmIfgI="
+      "url": "https://github.com/clice-io/clice/releases/download/v1.3.2026122108/clice-1.3.2026122108.aarch64-apple-darwin.tar.gz",
+      "hash": "sha256-sC+lW+2U7ZGrSeE3XHXsKfyEMn/3EE6hHSbKDqrwC5I="
     },
     "x86_64-darwin": {
-      "url": "https://github.com/clice-io/clice/releases/download/v1.3.2026121521/clice-1.3.2026121521.x86_64-apple-darwin.tar.gz",
-      "hash": "sha256-0WIsOgbps8U+24uYltL5K0dIoNCMFKgINXa0WkCAHIQ="
+      "url": "https://github.com/clice-io/clice/releases/download/v1.3.2026122108/clice-1.3.2026122108.x86_64-apple-darwin.tar.gz",
+      "hash": "sha256-DPzkOb+tKEqPBkDkNrq/7Y+t6/olNCuTZwipyPyyaLI="
     }
   }
 }
