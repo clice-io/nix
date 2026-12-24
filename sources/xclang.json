@@ -1,22 +1,22 @@
 {
-  "version": "23.1.7.1",
-  "tag": "23.1.7.1",
+  "version": "23.1.8.1",
+  "tag": "23.1.8.1",
   "platforms": {
     "x86_64-linux": {
-      "url": "https://github.com/clice-io/xclang/releases/download/23.1.7.1/xclang-23.1.7.1-x86_64-unknown-linux-musl.tar.xz",
-      "hash": "sha256-3PciVp/Oq0bVCpXtw8aJMg0kup9Rnui+EXwQ1Mv0vs8="
+      "url": "https://github.com/clice-io/xclang/releases/download/23.1.8.1/xclang-23.1.8.1-x86_64-unknown-linux-musl.tar.xz",
+      "hash": "sha256-lIKdmQ19s19LEeMy1NEG5GvSVokwaiZKX7cFtb5dd5s="
     },
     "aarch64-linux": {
-      "url": "https://github.com/clice-io/xclang/releases/download/23.1.7.1/xclang-23.1.7.1-aarch64-unknown-linux-musl.tar.xz",
-      "hash": "sha256-0TR6TCLXeDydIN4mOitkMHirW4wu22CkB+5vXEPvvO8="
+      "url": "https://github.com/clice-io/xclang/releases/download/23.1.8.1/xclang-23.1.8.1-aarch64-unknown-linux-musl.tar.xz",
+      "hash": "sha256-AimFb4vFUgWOBApzEtEeqVn7LZWu8yc5yaleiUL+Las="
     },
     "aarch64-darwin": {
-      "url": "https://github.com/clice-io/xclang/releases/download/23.1.7.1/xclang-23.1.7.1-aarch64-apple-darwin.tar.xz",
-      "hash": "sha256-mDmsoZ6ITQakn9yWnaMoBkDvxVRGm7LUAbPz/F0aUIo="
+      "url": "https://github.com/clice-io/xclang/releases/download/23.1.8.1/xclang-23.1.8.1-aarch64-apple-darwin.tar.xz",
+      "hash": "sha256-skw36xiJHJzbftyxekGyV2JUfPvEWb+9ppAu5P6g4Pg="
     },
     "x86_64-darwin": {
-      "url": "https://github.com/clice-io/xclang/releases/download/23.1.7.1/xclang-23.1.7.1-x86_64-apple-darwin.tar.xz",
-      "hash": "sha256-jJOOVnf38PsqoOPHlKYYdHR4ekpaB7cFo4hx5dnMvIo="
+      "url": "https://github.com/clice-io/xclang/releases/download/23.1.8.1/xclang-23.1.8.1-x86_64-apple-darwin.tar.xz",
+      "hash": "sha256-Ksr25ER92t9hq3GA7XB0qQC5bCbiSYONQBvFBMwx268="
     }
   }
 }
